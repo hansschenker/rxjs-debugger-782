@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 2,
+  "name": "A preview survives replacement",
+  "rxjsBaseline": "7.8.2",
+  "clock": {
+    "name": "TestScheduler",
+    "kind": "virtual",
+    "unit": "ms"
+  },
+  "nodes": [
+    {
+      "id": "query",
+      "label": "Selected item",
+      "kind": "source"
+    },
+    {
+      "id": "latest",
+      "label": "Latest preview",
+      "kind": "operator",
+      "operator": "switchMap",
+      "domain": "loadPreview"
+    },
+    {
+      "id": "view",
+      "label": "Visible results",
+      "kind": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "query",
+      "to": "latest"
+    },
+    {
+      "from": "latest",
+      "to": "view"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "time": 0,
+      "nodeId": "view",
+      "executionId": "e1",
+      "kind": "subscribe",
+      "port": "output",
+      "role": "boundary"
+    },
+    {
+      "seq": 2,
+      "time": 0,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "subscribe",
+      "port": "output",
+      "role": "operator"
+    },
+    {
+      "seq": 3,
+      "time": 0,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "link",
+      "port": "output",
+      "role": "operator",
+      "link": {
+        "kind": "upstream",
+        "sourceExecutionId": "e2",
+        "destinationExecutionId": "e1"
+      }
+    },
+    {
+      "seq": 4,
+      "time": 0,
+      "nodeId": "query",
+      "executionId": "e3",
+      "kind": "subscribe",
+      "port": "output",
+      "role": "boundary"
+    },
+    {
+      "seq": 5,
+      "time": 0,
+      "nodeId": "query",
+      "executionId": "e3",
+      "kind": "link",
+      "port": "output",
+      "role": "boundary",
+      "link": {
+        "kind": "upstream",
+        "sourceExecutionId": "e3",
+        "destinationExecutionId": "e2"
+      }
+    },
+    {
+      "seq": 6,
+      "time": 0,
+      "nodeId": "query",
+      "executionId": "e3",
+      "kind": "next",
+      "port": "output",
+      "role": "boundary",
+      "value": {
+        "status": "captured",
+        "data": "a"
+      }
+    },
+    {
+      "seq": 7,
+      "time": 0,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "next",
+      "port": "input",
+      "role": "operator",
+      "causeEventSeq": 6,
+      "value": {
+        "status": "captured",
+        "data": "a"
+      }
+    },
+    {
+      "seq": 8,
+      "time": 0,
+      "nodeId": "latest",
+      "executionId": "e4",
+      "kind": "subscribe",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "causeEventSeq": 7,
+      "innerIndex": 0
+    },
+    {
+      "seq": 9,
+      "time": 0,
+      "nodeId": "latest",
+      "executionId": "e4",
+      "kind": "link",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "causeEventSeq": 7,
+      "innerIndex": 0,
+      "link": {
+        "kind": "inner",
+        "sourceExecutionId": "e4",
+        "destinationExecutionId": "e2"
+      }
+    },
+    {
+      "seq": 10,
+      "time": 1,
+      "nodeId": "latest",
+      "executionId": "e4",
+      "kind": "next",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "innerIndex": 0,
+      "value": {
+        "status": "captured",
+        "data": "p"
+      }
+    },
+    {
+      "seq": 11,
+      "time": 1,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "next",
+      "port": "output",
+      "role": "operator",
+      "causeEventSeq": 10,
+      "value": {
+        "status": "captured",
+        "data": "p"
+      }
+    },
+    {
+      "seq": 12,
+      "time": 1,
+      "nodeId": "view",
+      "executionId": "e1",
+      "kind": "next",
+      "port": "output",
+      "role": "boundary",
+      "causeEventSeq": 11,
+      "value": {
+        "status": "captured",
+        "data": "p"
+      }
+    },
+    {
+      "seq": 13,
+      "time": 2,
+      "nodeId": "query",
+      "executionId": "e3",
+      "kind": "next",
+      "port": "output",
+      "role": "boundary",
+      "value": {
+        "status": "captured",
+        "data": "b"
+      }
+    },
+    {
+      "seq": 14,
+      "time": 2,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "next",
+      "port": "input",
+      "role": "operator",
+      "causeEventSeq": 13,
+      "value": {
+        "status": "captured",
+        "data": "b"
+      }
+    },
+    {
+      "seq": 15,
+      "time": 2,
+      "nodeId": "latest",
+      "executionId": "e4",
+      "kind": "unsubscribe",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "causeEventSeq": 14,
+      "innerIndex": 0
+    },
+    {
+      "seq": 16,
+      "time": 2,
+      "nodeId": "latest",
+      "executionId": "e5",
+      "kind": "subscribe",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "causeEventSeq": 14,
+      "innerIndex": 1
+    },
+    {
+      "seq": 17,
+      "time": 2,
+      "nodeId": "latest",
+      "executionId": "e5",
+      "kind": "link",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "causeEventSeq": 14,
+      "innerIndex": 1,
+      "link": {
+        "kind": "inner",
+        "sourceExecutionId": "e5",
+        "destinationExecutionId": "e2"
+      }
+    },
+    {
+      "seq": 18,
+      "time": 3,
+      "nodeId": "query",
+      "executionId": "e3",
+      "kind": "complete",
+      "port": "output",
+      "role": "boundary"
+    },
+    {
+      "seq": 19,
+      "time": 3,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "complete",
+      "port": "input",
+      "role": "operator",
+      "causeEventSeq": 18
+    },
+    {
+      "seq": 20,
+      "time": 5,
+      "nodeId": "latest",
+      "executionId": "e5",
+      "kind": "next",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "innerIndex": 1,
+      "value": {
+        "status": "captured",
+        "data": "b"
+      }
+    },
+    {
+      "seq": 21,
+      "time": 5,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "next",
+      "port": "output",
+      "role": "operator",
+      "causeEventSeq": 20,
+      "value": {
+        "status": "captured",
+        "data": "b"
+      }
+    },
+    {
+      "seq": 22,
+      "time": 5,
+      "nodeId": "view",
+      "executionId": "e1",
+      "kind": "next",
+      "port": "output",
+      "role": "boundary",
+      "causeEventSeq": 21,
+      "value": {
+        "status": "captured",
+        "data": "b"
+      }
+    },
+    {
+      "seq": 23,
+      "time": 6,
+      "nodeId": "latest",
+      "executionId": "e5",
+      "kind": "complete",
+      "port": "output",
+      "role": "inner",
+      "parentExecutionId": "e2",
+      "innerIndex": 1
+    },
+    {
+      "seq": 24,
+      "time": 6,
+      "nodeId": "latest",
+      "executionId": "e2",
+      "kind": "complete",
+      "port": "output",
+      "role": "operator",
+      "causeEventSeq": 23
+    },
+    {
+      "seq": 25,
+      "time": 6,
+      "nodeId": "view",
+      "executionId": "e1",
+      "kind": "complete",
+      "port": "output",
+      "role": "boundary",
+      "causeEventSeq": 24
+    }
+  ],
+  "capture": {
+    "maxEvents": 100,
+    "droppedEvents": 0,
+    "totalEvents": 25,
+    "complete": true
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="452" viewBox="0 0 1000 452" role="img" aria-labelledby="title desc">
+  <title id="title">The preview from A survives replacement by B</title>
+  <desc id="desc">Virtual milliseconds. A starts at zero and emits p at one. At two input b arrives, A is unsubscribed and B starts. Input completes at three. B emits b at five and completes at six. Output includes p and b and completes at six.</desc>
+  <rect width="1000" height="452" rx="12" fill="#f8fafc"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172e43">
+    <text x="30" y="40" font-weight="bold" font-size="23">Three steps of a switch at 2 ms</text>
+    <g font-size="16" fill="#43586c">
+      <circle cx="560" cy="33" r="7" fill="#31597e"/><text x="575" y="39">Value</text>
+      <path d="M663 22V44" stroke="#31597e" stroke-width="3"/><text x="675" y="39">Complete</text>
+      <path d="M788 24l12 9 -12 9M801 24l12 9 -12 9" fill="none" stroke="#b24728" stroke-width="3"/><text x="824" y="39">Unsubscribe</text>
+    </g>
+    <rect x="458" y="96" width="494" height="274" fill="#e4f1ee"/>
+    <path d="M215 96V370M337 96V370M459 96V370M581 96V370M703 96V370M825 96V370M947 96V370" stroke="#cad5df" stroke-width="1"/>
+    <g font-size="16" fill="#405a70">
+      <text x="30" y="83">Virtual time (ms)</text>
+      <g text-anchor="middle">
+        <text x="215" y="83">0</text><text x="337" y="83">1</text><text x="459" y="83">2</text><text x="581" y="83">3</text>
+        <text x="703" y="83">4</text><text x="825" y="83">5</text><text x="947" y="83">6</text>
+      </g>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="30" y="135">Input</text>
+      <text x="30" y="202">Inner A</text><text x="30" y="269">Inner B</text>
+      <text x="30" y="336">Output</text>
+    </g>
+    <g font-size="15" fill="#52657a" text-anchor="end" font-family="monospace">
+      <text x="180" y="135">e2.in</text><text x="180" y="202">e4</text><text x="180" y="269">e5</text><text x="180" y="336">e2.out</text>
+    </g>
+    <g fill="none" stroke-width="4">
+      <path d="M215 129H581M581 113V145M215 330H947M947 314V346" stroke="#31597e"/>
+      <path d="M215 196H455" stroke="#6c52a1"/>
+      <path d="M459 263H947M947 247V279" stroke="#087868"/>
+      <path d="M215 187V205" stroke="#6c52a1"/><path d="M459 254V272" stroke="#087868"/>
+      <path d="M445 185l12 11 -12 11M458 185l12 11 -12 11" stroke="#b24728"/>
+    </g>
+    <path d="M459 94V371" stroke="#b24728" stroke-dasharray="4 5" stroke-width="1.6"/>
+    <g fill="#31597e"><circle cx="215" cy="129" r="16"/><circle cx="459" cy="129" r="16"/></g>
+    <g fill="#6c52a1"><circle cx="337" cy="196" r="16"/><circle cx="337" cy="330" r="16"/></g>
+    <g fill="#087868"><circle cx="825" cy="263" r="16"/><circle cx="825" cy="330" r="16"/></g>
+    <g fill="#fff" font-size="18" text-anchor="middle" font-weight="bold">
+      <text x="215" y="135">a</text><text x="459" y="135">b</text><text x="337" y="201">p</text>
+      <text x="337" y="335">p</text><text x="825" y="269">b</text><text x="825" y="336">b</text>
+    </g>
+    <g font-size="16" font-weight="bold" fill="#863e22">
+      <text x="422" y="113" text-anchor="end">#14</text>
+      <text x="484" y="202">#15  A closes</text>
+      <text x="484" y="249">#16  B starts</text>
+    </g>
+    <g font-size="16" fill="#204f4b">
+      <text x="603" y="135">#19  Input completes</text>
+      <text x="724" y="310" text-anchor="middle">Output waits for B</text>
+    </g>
+    <path d="M30 388H964" stroke="#ccd6df"/>
+    <text x="30" y="423" font-size="17" fill="#334d64">The preview p already reached the view. Switching prevents A from delivering its later result.</text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "rxjs-debugger-782-research",
+  "private": true,
+  "scripts": {
+    "test": "node --test collector.test.cjs"
+  },
+  "devDependencies": {
+    "rxfiddle": "1.1.1",
+    "rxjs": "7.8.2",
+    "rxjs5": "npm:rxjs@5.5.12",
+    "rxjs6": "npm:rxjs@6.5.1"
+  }
+}
